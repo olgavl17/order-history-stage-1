@@ -13,7 +13,7 @@
 - Draft Steps 15–20 · Precision/traceability · The date ranges and orders are not specified, Steps 16–18 repeat boundary cases without concrete dates, and Step 20 combines AC-2 and AC-4. Final Step 6 uses specific orders inside, outside, and on both range boundaries; date format and timezone remain [⚠ AMBIGUOUS].
 - Draft Steps 21–23 · Testability/traceability · Step 21 claims the details page displays the same order number, which the card does not state; Steps 22–23 combine ACs and add pagination/filter combinations. Final Step 7 checks only that the details page for the selected row opens and marks its unspecified contents [⚠ AMBIGUOUS].
 - Draft Steps 24–25 · Testability/scope · Step 24 invents the empty-message meaning, and Step 25 adds a successful catalogue-navigation assertion not stated in the AC. Final Step 8 checks for the empty-state message and catalogue link, while the exact text and destination are [⚠ AMBIGUOUS].
-- Draft format and extra sections · Format · The response uses headings and bullet lists instead of the required four-line template and adds a coverage table and clarification section. Final `tests/steps/TECH-342.md` uses the required template for each step and keeps each step linked to one AC.
+- Draft Steps 1–25 · Format · The response uses headings and bullet lists instead of the required four-line template and adds a coverage table and clarification section. Final `tests/steps/TECH-342.md` uses the required template for each step and keeps each step linked to one AC.
 
 ## Control pass
 - Step 2 · Completeness/traceability · Combines AC-2 and AC-3 in one step; those criteria should be separated. Sample left unchanged.
