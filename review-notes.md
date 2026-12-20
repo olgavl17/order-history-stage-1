@@ -6,13 +6,14 @@
 - Boundary — AC-2: Use 11 orders to check the 10/11 pagination boundary; AC-4 also requires checking that orders on both date-range endpoints are included.
 
 ## Defects found
-- Draft Step 1 · Precision · The draft did not name an account or provide order fixtures. Added a named test account and concrete order numbers, dates, statuses, and totals in final Step 1.
-- Draft Step 2 · Precision · “More than 10 orders” did not specify the dataset or expected page contents. Added 11 named orders and the expected 10 orders on page 1.
-- Draft Step 3 · Testability · The next-page outcome and expected order were unspecified. Added the remaining order expected on page 2.
-- Draft Steps 4–5 · Precision · The draft gave no concrete account, orders, or selected status. Added account and order fixtures; left only the authoritative list of supported status names marked [⚠ AMBIGUOUS] because the card does not provide it.
-- Draft Step 6 · Precision · The draft gave no date range or orders to check. Added a concrete range and orders on, inside, and outside its endpoints; left date input format and timezone marked [⚠ AMBIGUOUS] because the card does not define them.
-- Draft Step 7 · Testability · The draft claimed the order number appears on the details page, which the card does not say. Removed that unsupported claim and marked the unspecified detail-page contents [⚠ AMBIGUOUS].
-- Draft Step 8 · Precision · The draft did not name the empty account. Added a named account with zero orders; left the exact empty-state text and catalogue destination [⚠ AMBIGUOUS] because the card does not specify them.
+- Draft Steps 1–4 · Precision/completeness · Step 1 checks navigation but not the order list; Step 2 adds an unsupported cross-user isolation check; Steps 3–4 use generic orders. Final Step 1 checks navigation, newest-first order, and all four listed fields with named fixture data, and omits the unsupported isolation check.
+- Draft Steps 5–7 · Scope/precision · Steps 5–6 add one-page behavior for fewer than or exactly 10 orders, which the card does not explicitly require; Step 7 gives no named orders. Final Step 2 uses 11 named orders to check the required page-size boundary and pagination.
+- Draft Steps 8–10 · Traceability/scope · Steps 8–9 combine AC-1 and AC-2, and the 25-order/three-page/back-navigation scenarios add detail beyond the stated requirement. Final Steps 2–3 cover AC-2 alone with 11 orders and the exact remaining order on page 2.
+- Draft Steps 11–14 · Precision/traceability · Step 11 assumes statuses with no matching orders must be offered; Step 12 is an open-ended repeat; Step 13 asserts an unspecified no-results outcome; Step 14 combines AC-2 and AC-3. Final Steps 4–5 use named fixtures, check the selected status result, and mark the authoritative status list [⚠ AMBIGUOUS] because it is absent from the card.
+- Draft Steps 15–20 · Precision/traceability · The date ranges and orders are not specified, Steps 16–18 repeat boundary cases without concrete dates, and Step 20 combines AC-2 and AC-4. Final Step 6 uses specific orders inside, outside, and on both range boundaries; date format and timezone remain [⚠ AMBIGUOUS].
+- Draft Steps 21–23 · Testability/traceability · Step 21 claims the details page displays the same order number, which the card does not state; Steps 22–23 combine ACs and add pagination/filter combinations. Final Step 7 checks only that the details page for the selected row opens and marks its unspecified contents [⚠ AMBIGUOUS].
+- Draft Steps 24–25 · Testability/scope · Step 24 invents the empty-message meaning, and Step 25 adds a successful catalogue-navigation assertion not stated in the AC. Final Step 8 checks for the empty-state message and catalogue link, while the exact text and destination are [⚠ AMBIGUOUS].
+- Draft format and extra sections · Format · The response uses headings and bullet lists instead of the required four-line template and adds a coverage table and clarification section. Final `tests/steps/TECH-342.md` uses the required template for each step and keeps each step linked to one AC.
 
 ## Control pass
 - Step 2 · Completeness/traceability · Combines AC-2 and AC-3 in one step; those criteria should be separated. Sample left unchanged.
@@ -21,8 +22,8 @@
 - Scope/judgment · The sample models the whole cart page in one class and does not separate repeated cart-item rows; this is a design/size decision to assess against the page-object convention, not a required code rewrite. Sample left unchanged.
 
 ## Hardest call
-AC-2 was the hardest to make precise because 11 named orders make the page-size boundary observable: page 1 should contain 10 and page 2 the remaining order.
+AC-4 was the hardest to make precise because the card requires inclusive date boundaries but does not supply dates, so I chose explicit test dates and orders on both endpoints while leaving date format and timezone unspecified.
 
 ## Second pass
-- Applied the review by adding concrete fixtures to the test steps and removing the unsupported claim about which fields appear on the order-details page.
-- The saved Claude run still needs to be regenerated from the starter prompt with only the requirement card pasted in, then saved with its full untouched response and original line breaks; the existing run contains extra prompt instructions and a flattened response.
+- Saved the starter-template prompt and Claude’s complete response without changing the response text in `claude-runs/01-test-steps.md`.
+- Reworked the test steps to use concrete fixtures, separate each step by AC, remove unsupported expected behavior, and retain ambiguity only for values the card does not define.
